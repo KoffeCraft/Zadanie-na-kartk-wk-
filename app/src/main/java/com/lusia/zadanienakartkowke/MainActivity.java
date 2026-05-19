@@ -20,8 +20,8 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
-    //Spinner spinner;
-    RadioButton radioButtonRos, radioButtonWsz, radioButtonMies;
+    Spinner spinner;
+    //RadioButton radioButtonRos, radioButtonWsz, radioButtonMies;
     TextView textViewLiczba;
     SeekBar seekBar;
     CheckBox checkBox;
@@ -41,10 +41,10 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        //spinner = findViewById(R.id.spinner);
-        radioButtonRos = findViewById(R.id.radioButtonRos);
-        radioButtonWsz = findViewById(R.id.radioButtonWsz);
-        radioButtonMies = findViewById(R.id.radioButtonMies);
+        spinner = findViewById(R.id.spinner);
+        //radioButtonRos = findViewById(R.id.radioButtonRos);
+        //radioButtonWsz = findViewById(R.id.radioButtonWsz);
+        //radioButtonMies = findViewById(R.id.radioButtonMies);
         textViewLiczba = findViewById(R.id.textViewLiczba);
         seekBar = findViewById(R.id.seekBar);
         checkBox = findViewById(R.id.checkBox);
@@ -57,20 +57,20 @@ public class MainActivity extends AppCompatActivity {
         listView.setAdapter(adapterListy);
 
         buttonDodaj.setOnClickListener(view -> {
-            //String wybrana = spinner.getSelectedItem().toString();
+            String sposob = spinner.getSelectedItem().toString();
             String wybrana = String.valueOf(editTextGatunek.getText());
             int waga = Integer.parseInt(String.valueOf(editTextWaga.getText()));
             boolean okresOchronny = checkBox.isChecked();
             int dlugosc = seekBar.getProgress();
 
-            String typRyby;
-            if(radioButtonRos.isChecked()){
+            //String typRyby;
+            /*if(radioButtonRos.isChecked()){
                 typRyby = "roślinożerna";
             } else if (radioButtonWsz.isChecked()) {
                 typRyby = "wszystkożerna";
             }else {
                 typRyby = "mięsożerna";
-            }
+            }*/
 
             String chroniona;
             if(okresOchronny){
@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
                 chroniona = "Nie";
             }
 
-            listaRyb.add("Gatunek: "+wybrana+" | Spsób odżywiania: "+typRyby+" | Długość: "+dlugosc+" | Czy chroniona: "+chroniona
+            listaRyb.add("Gatunek: "+wybrana+" | Spsób odżywiania: "+sposob+" | Długość: "+dlugosc+" | Czy chroniona: "+chroniona
             + " | Waga: "+waga);
             adapterListy.notifyDataSetChanged();
         });

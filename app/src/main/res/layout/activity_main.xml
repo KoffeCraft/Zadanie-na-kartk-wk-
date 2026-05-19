@@ -29,28 +29,11 @@
         android:layout_height="wrap_content"
         android:text="Sposób odżywiania" />
 
-    <RadioGroup
+    <Spinner
+        android:id="@+id/spinner"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" >
-
-        <RadioButton
-            android:id="@+id/radioButtonRos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="roślinożerne" />
-
-        <RadioButton
-            android:id="@+id/radioButtonWsz"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="wszystkożerne" />
-
-        <RadioButton
-            android:id="@+id/radioButtonMies"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="mięsożerne" />
-    </RadioGroup>
+        android:layout_height="wrap_content"
+        android:entries="@array/odzywianie"/>
 
     <TextView
         android:id="@+id/textViewDlugosc"
