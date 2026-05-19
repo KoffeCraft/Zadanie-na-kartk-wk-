@@ -15,10 +15,13 @@
         android:textSize="30sp"
         android:text="Ryba" />
 
-    <Spinner
-        android:id="@+id/spinner"
+    <EditText
+        android:id="@+id/editTextGatunek"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="48dp"
+        android:ems="10"
+        android:inputType="text"
+        android:hint="Gatunek ryby"/>
 
     <TextView
         android:id="@+id/textViewSposob"
@@ -72,6 +75,10 @@
             android:id="@+id/seekBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:min="1"
+            android:max="250"
+            android:thumbTint="@color/blue"
+            android:progressTint="@color/blue"
             android:layout_weight="4"/>
     </LinearLayout>
 
@@ -91,21 +98,24 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Waga" />
+            android:textAlignment="textEnd"
+            android:text="Waga:" />
 
         <EditText
             android:id="@+id/editTextWaga"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:ems="10"
-            android:inputType="number" />
+            android:inputType="number"
+            android:hint="(kg)"/>
     </LinearLayout>
 
     <Button
         android:id="@+id/buttonDodaj"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="150dp"
         android:text="Dodaj" />
 
     <ListView
